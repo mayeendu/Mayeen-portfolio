@@ -9,12 +9,12 @@ export const site = {
   intro:
     "I build web apps that help students find tutors, shoppers compare prices and teachers bring biology lessons online. I work across the stack with React, Next.js, TypeScript and Node.js.",
 
-  // TODO before launch: fill these in.
+  // Empty strings are hidden on the site.
   links: {
-    email: "", // e.g. "you@example.com"
-    github: "", // e.g. "https://github.com/your-username"
-    linkedin: "", // e.g. "https://www.linkedin.com/in/your-profile"
-    resume: "", // e.g. "/resume.pdf" (put the PDF in the public folder)
+    email: "mayeendu@gmail.com",
+    github: "https://github.com/mayeendu",
+    linkedin: "https://www.linkedin.com/in/mayeendu/",
+    resume: "/Mayeen_Uddin_CV.pdf",
   },
   // Path to your portrait in /public. Empty hides it.
   portrait: "/portrait.webp",
@@ -59,11 +59,10 @@ export const projects: Project[] = [
       "The engineering challenge was deciding who could do what. I used role-based access to connect each dashboard to the actions available to that user.",
     ],
     stack: ["Next.js", "TypeScript", "Express.js", "MongoDB", "Better Auth"],
-    // TODO: add URLs. Empty links are hidden.
     links: [
-      { label: "Live demo", href: "" },
-      { label: "Frontend code", href: "" },
-      { label: "Backend code", href: "" },
+      { label: "Live demo", href: "https://tutorlagbe-client.vercel.app/" },
+      { label: "Frontend code", href: "https://github.com/mayeendu/tutorlagbe-client" },
+      { label: "Backend code", href: "https://github.com/mayeendu/tutorlagbe-server" },
     ],
   },
   {
@@ -74,8 +73,8 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB", "Better Auth"],
     links: [
-      { label: "Live demo", href: "" },
-      { label: "Source code", href: "" },
+      { label: "Live demo", href: "https://bazar-dor-khaki-tau.vercel.app/" },
+      { label: "Source code", href: "https://github.com/mayeendu/b14-a7-bazardor" },
     ],
   },
   {

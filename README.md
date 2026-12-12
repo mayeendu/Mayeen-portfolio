@@ -7,7 +7,7 @@ My one-page portfolio as a full-stack web developer. I built it with Next.js, Ty
 ## Tech stack
 
 - **Framework:** Next.js 16 (App Router), React 19, TypeScript
-- **Styling:** Tailwind CSS v4, Motion (Framer Motion) animations, automatic dark mode
+- **Styling:** Tailwind CSS v4, Motion (Framer Motion) animations, dark theme with an animated hero
 - **Backend:** Next.js Route Handler (`/api/contact`) with validation, a honeypot and rate limiting
 - **Data:** MongoDB Atlas (stores contact messages), Resend (email delivery)
 - **Deploy:** Vercel, auto-deployed from GitHub

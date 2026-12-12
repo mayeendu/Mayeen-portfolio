@@ -2,7 +2,7 @@
 
 My one-page portfolio as a full-stack web developer. I built it with Next.js, TypeScript and Tailwind CSS. It has a working contact form backend (Resend email and/or MongoDB Atlas).
 
-**Live:** _add your Vercel URL here_
+**Live:** https://mayeen-uddin.vercel.app
 
 ## Tech stack
 

@@ -1,0 +1,135 @@
+// All website content lives here. Edit this file to update the site.
+// Any link left as an empty string ("") is hidden automatically.
+
+export const site = {
+  name: "Mayeen Uddin",
+  initials: "MU",
+  role: "Full-Stack Web Developer",
+  location: "Bangladesh",
+  intro:
+    "I build web apps that help students find tutors, shoppers compare prices and teachers bring biology lessons online. I work across the stack with React, Next.js, TypeScript and Node.js.",
+
+  // TODO before launch: fill these in.
+  links: {
+    email: "", // e.g. "you@example.com"
+    github: "", // e.g. "https://github.com/your-username"
+    linkedin: "", // e.g. "https://www.linkedin.com/in/your-profile"
+    resume: "", // e.g. "/resume.pdf" (put the PDF in the public folder)
+  },
+  // Path to your portrait in /public, e.g. "/portrait.jpg". Empty hides it.
+  portrait: "",
+
+  seo: {
+    title: "Mayeen Uddin | Full-Stack Web Developer",
+    description:
+      "Explore Mayeen Uddin’s full-stack projects, from a tutor marketplace to a Bangla price tracker, built with Next.js, TypeScript and Node.js.",
+  },
+
+  copyrightYear: 2026,
+};
+
+export type ProjectLink = { label: string; href: string };
+
+export type Project = {
+  name: string;
+  tagline: string;
+  status?: string;
+  paragraphs: string[];
+  stack: string[];
+  links: ProjectLink[];
+  // Optional screenshot in /public, e.g. "/projects/tutorlagbe.png"
+  image?: string;
+};
+
+export const projects: Project[] = [
+  {
+    name: "TutorLagbe",
+    tagline: "Tutor marketplace",
+    paragraphs: [
+      "Finding a tutor starts with a search, but what happens after a student applies? I built separate dashboards so students can find and apply for tuition, tutors can review applications, and administrators can approve listings.",
+      "The engineering challenge was deciding who could do what. I used role-based access to connect each dashboard to the actions available to that user.",
+    ],
+    stack: ["Next.js", "TypeScript", "Express.js", "MongoDB", "Better Auth"],
+    // TODO: add URLs. Empty links are hidden.
+    links: [
+      { label: "Live demo", href: "" },
+      { label: "Frontend code", href: "" },
+      { label: "Backend code", href: "" },
+    ],
+  },
+  {
+    name: "BazarDor",
+    tagline: "Market prices in Bangla",
+    paragraphs: [
+      "A single price tells shoppers very little about the market. I built BazarDor so people can browse essentials by category, see whether prices are rising or falling, and compare the lowest, highest and average prices across markets.",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB", "Better Auth"],
+    links: [
+      { label: "Live demo", href: "" },
+      { label: "Source code", href: "" },
+    ],
+  },
+  {
+    name: "WildLearning",
+    tagline: "Biology education",
+    status: "In development",
+    paragraphs: [
+      "I’m building the biology learning platform I want to use with my students. I’ve started with account access and session management. My next goal is to connect short lessons with quizzes so students can see what to review.",
+    ],
+    stack: ["Next.js", "Express.js", "PostgreSQL", "Prisma", "Better Auth"],
+    links: [],
+  },
+];
+
+export const about = [
+  "I’m Mayeen Uddin, a full-stack web developer and Assistant Professor of Zoology at Narsingdi Government College in Bangladesh.",
+  "After nearly a decade of teaching, I’ve learned to pay attention to the moment a student gets stuck. I bring that habit to software. When someone opens a dashboard, can they tell what to do next? When they compare prices, can they spot the difference at a glance?",
+  "My work in wildlife research has also shaped how I solve problems. Studying bears in Bangladesh taught me to look closely at evidence and question my assumptions. In development, that means tracing a problem from the interface through the API to the database before deciding what to change.",
+  "I’m looking for a full-stack development role where I can contribute to a team, learn through code review and build products people use in their daily lives.",
+];
+
+export const skills = [
+  {
+    group: "Frontend",
+    items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "shadcn/ui"],
+  },
+  { group: "Backend", items: ["Node.js", "Express.js", "REST APIs", "Better Auth", "JWT"] },
+  { group: "Data", items: ["MongoDB", "MongoDB Atlas", "PostgreSQL", "Prisma"] },
+  { group: "Development and deployment", items: ["Git", "GitHub", "Vercel", "Render"] },
+];
+
+export const experience = [
+  {
+    role: "Full-Stack Developer",
+    org: "Independent projects",
+    text: "I design interfaces, build APIs, model data and deploy web applications. My projects include a tutor marketplace, a Bangla price tracker and a biology learning platform.",
+  },
+  {
+    role: "Assistant Professor of Zoology",
+    org: "Narsingdi Government College",
+    text: "I teach biology and zoology, develop learning materials and help students work through complex scientific ideas. I also share practical ways to use technology in the classroom.",
+  },
+];
+
+export const education = {
+  school: "University of Dhaka",
+  field: "Zoology",
+  degrees: [
+    { degree: "MSc", result: "First Class", year: "2008" },
+    { degree: "BSc", result: "First Class", year: "2007" },
+  ],
+};
+
+export const contact = {
+  heading: "Let’s work together",
+  text: "I’m open to full-stack developer roles and project collaborations. If you’re hiring or have a web application in mind, tell me who it’s for and what you’d like to build.",
+};
+
+export const navItems = [
+  { label: "Home", href: "#home" },
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact", href: "#contact" },
+];

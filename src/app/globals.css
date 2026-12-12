@@ -1,52 +1,87 @@
 @import "tailwindcss";
 
+/* Dark theme. Brand violet matches the portrait background. */
 :root {
-  --paper: #f6f4ee;
-  --surface: #ffffff;
-  --ink: #1a1c19;
-  --muted: #5c6059;
-  --line: #dad6cb;
-  --accent: #2c6a4c;
-  --accent-soft: #e2ece5;
-  --danger: #a33a2c;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #121412;
-    --surface: #1a1d1a;
-    --ink: #ecebe5;
-    --muted: #a3a79f;
-    --line: #2e322d;
-    --accent: #86c9a3;
-    --accent-soft: #1f2e25;
-    --danger: #f08b7b;
-  }
+  --paper: #11141d;
+  --surface: #181c28;
+  --surface-2: #1f2433;
+  --ink: #eef0f7;
+  --muted: #9ba2b8;
+  --line: #2a3043;
+  --accent: #b4a0ff; /* text/icons on dark */
+  --brand: #7c3aed; /* filled buttons (white text passes AA) */
+  --brand-hover: #6d28d9;
+  --accent-soft: rgb(124 58 237 / 0.14);
+  --success: #6ee7a8;
+  --danger: #ff8a7a;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
   --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
   --color-danger: var(--danger);
   --font-sans: var(--font-inter);
   --font-serif: var(--font-fraunces);
   --font-mono: var(--font-mono-face);
+
+  --animate-orbit: orbit 48s linear infinite;
+  --animate-orbit-reverse: orbit 48s linear infinite reverse;
+  --animate-orbit-slow: orbit 80s linear infinite reverse;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-glow: glow 6s ease-in-out infinite;
+  --animate-pop: pop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-ping-slow: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 }
 
 body {
@@ -55,12 +90,25 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--paper);
+  background: var(--brand);
+  color: #fff;
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

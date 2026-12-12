@@ -1,28 +1,40 @@
 import { about, education, experience, skills } from "@/data/site";
-import { Container, SectionLabel } from "./ui";
+import { BriefcaseIcon, CodeIcon, DatabaseIcon, GraduationIcon, RocketIcon, ServerIcon } from "./icons";
+import { Reveal } from "./Reveal";
+import { Container, Eyebrow, SectionHeading } from "./ui";
+
+const skillIcons = { code: CodeIcon, server: ServerIcon, database: DatabaseIcon, rocket: RocketIcon };
 
 export function Skills() {
   return (
-    <section id="skills" className="border-t border-line py-20 sm:py-28">
-      <Container className="grid gap-10 md:grid-cols-[1fr_2fr]">
-        <div>
-          <SectionLabel>Technical skills</SectionLabel>
-          <h2 className="mt-4 font-serif text-4xl font-semibold tracking-tight">What I work with</h2>
-        </div>
-        <dl className="divide-y divide-line border-y border-line">
-          {skills.map((s) => (
-            <div key={s.group} className="grid gap-3 py-5 sm:grid-cols-[12rem_1fr]">
-              <dt className="font-mono text-xs uppercase tracking-[0.14em] text-accent sm:pt-1">{s.group}</dt>
-              <dd className="flex flex-wrap gap-2">
-                {s.items.map((item) => (
-                  <span key={item} className="rounded-md bg-surface px-2.5 py-1 text-sm ring-1 ring-line">
-                    {item}
-                  </span>
-                ))}
-              </dd>
-            </div>
-          ))}
-        </dl>
+    <section id="skills" aria-labelledby="skills-title" className="border-y border-line bg-surface/40 py-20 sm:py-28">
+      <Container>
+        <SectionHeading id="skills-title" eyebrow="Technical skills" title="What I work with" />
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {skills.map((s, i) => {
+            const Icon = skillIcons[s.icon];
+            return (
+              <li key={s.group}>
+                <Reveal delay={i * 0.08} className="h-full">
+                  <div className="group h-full rounded-2xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_20px_50px_-20px_rgb(124_58_237/0.5)] sm:p-7">
+                    <span className="grid h-12 w-12 place-items-center rounded-xl bg-accent-soft text-accent transition-colors group-hover:bg-brand group-hover:text-white">
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <h3 className="mt-5 text-lg font-semibold">{s.group}</h3>
+                    <ul className="mt-4 space-y-2.5 text-sm text-muted">
+                      {s.items.map((item) => (
+                        <li key={item} className="flex items-center gap-2.5">
+                          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
       </Container>
     </section>
   );
@@ -30,15 +42,38 @@ export function Skills() {
 
 export function About() {
   return (
-    <section id="about" className="border-t border-line py-20 sm:py-28">
-      <Container className="grid gap-10 md:grid-cols-[1fr_2fr]">
+    <section id="about" aria-labelledby="about-title" className="py-20 sm:py-28">
+      <Container className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div>
-          <SectionLabel index="02">About</SectionLabel>
-          <h2 className="mt-4 font-serif text-4xl font-semibold tracking-tight">About me</h2>
+          <SectionHeading id="about-title" eyebrow="About" title="About me" />
+          <Reveal className="mt-10">
+            <div className="rounded-2xl border border-line bg-surface p-6 sm:p-7">
+              <div className="flex items-center gap-3">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent">
+                  <GraduationIcon className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-semibold">{education.school}</h3>
+                  <p className="text-sm text-muted">{education.field}</p>
+                </div>
+              </div>
+              <ul className="mt-5 divide-y divide-line border-t border-line text-sm">
+                {education.degrees.map((d) => (
+                  <li key={d.degree} className="flex items-center justify-between py-3">
+                    <span>
+                      <span className="font-semibold">{d.degree}</span>
+                      <span className="text-muted">, {d.result}</span>
+                    </span>
+                    <span className="font-mono text-xs text-muted">{d.year}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
         </div>
-        <div className="space-y-5 text-lg leading-relaxed text-muted">
+        <div className="space-y-5 text-base leading-relaxed text-muted sm:text-lg lg:pt-14">
           {about.map((t, i) => (
-            <p key={i} className={i === 0 ? "text-ink" : undefined}>
+            <p key={i} className={i === 0 ? "font-serif text-xl leading-snug text-ink sm:text-2xl" : undefined}>
               {t}
             </p>
           ))}
@@ -50,40 +85,25 @@ export function About() {
 
 export function Experience() {
   return (
-    <section id="experience" className="border-t border-line py-20 sm:py-28">
-      <Container className="grid gap-10 md:grid-cols-[1fr_2fr]">
-        <div>
-          <SectionLabel>Experience</SectionLabel>
-          <h2 className="mt-4 font-serif text-4xl font-semibold tracking-tight">Where I work</h2>
-        </div>
-        <div>
-          <ol className="space-y-10 border-l border-line pl-6">
-            {experience.map((e) => (
-              <li key={e.role} className="relative">
-                <span aria-hidden className="absolute -left-[1.81rem] top-2 h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-paper" />
-                <h3 className="text-xl font-semibold">{e.role}</h3>
-                <p className="mt-1 font-mono text-xs uppercase tracking-[0.14em] text-muted">{e.org}</p>
-                <p className="mt-3 leading-relaxed text-muted">{e.text}</p>
-              </li>
-            ))}
-          </ol>
-
-          <div className="mt-16">
-            <SectionLabel>Education</SectionLabel>
-            <div className="mt-4 rounded-2xl border border-line bg-surface p-6">
-              <h3 className="text-xl font-semibold">
-                {education.school}&nbsp;&nbsp;<span className="font-normal text-muted">·&nbsp;&nbsp;{education.field}</span>
-              </h3>
-              <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-1 text-muted">
-                {education.degrees.map((d) => (
-                  <li key={d.degree}>
-                    <span className="font-medium text-ink">{d.degree}</span>, {d.result}&nbsp;&nbsp;·&nbsp;&nbsp;{d.year}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
+    <section id="experience" aria-labelledby="experience-title" className="border-t border-line py-20 sm:py-28">
+      <Container>
+        <SectionHeading id="experience-title" eyebrow="Experience" title="Where I work" />
+        <ol className="mt-12 grid gap-5 md:grid-cols-2">
+          {experience.map((e, i) => (
+            <li key={e.role}>
+              <Reveal delay={i * 0.1} className="h-full">
+                <article className="h-full rounded-2xl border border-line bg-surface p-6 sm:p-8">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent">
+                    <BriefcaseIcon className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-5 text-xl font-semibold">{e.role}</h3>
+                  <Eyebrow>{e.org}</Eyebrow>
+                  <p className="mt-4 leading-relaxed text-muted">{e.text}</p>
+                </article>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </Container>
     </section>
   );

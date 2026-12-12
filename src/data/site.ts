@@ -16,8 +16,17 @@ export const site = {
     linkedin: "", // e.g. "https://www.linkedin.com/in/your-profile"
     resume: "", // e.g. "/resume.pdf" (put the PDF in the public folder)
   },
-  // Path to your portrait in /public, e.g. "/portrait.jpg". Empty hides it.
-  portrait: "",
+  // Path to your portrait in /public. Empty hides it.
+  portrait: "/portrait.webp",
+  greeting: "Hello! I’m",
+  availability: "Open to full-stack roles",
+  // Tech badges that orbit the portrait in the hero.
+  heroBadges: ["Next.js", "TypeScript", "Node.js", "MongoDB"],
+  stats: [
+    { value: "3", label: "Full-stack projects" },
+    { value: "20+", label: "Tools and technologies" },
+    { value: "9+ yrs", label: "Teaching experience" },
+  ],
 
   seo: {
     title: "Mayeen Uddin | Full-Stack Web Developer",
@@ -91,12 +100,13 @@ export const about = [
 export const skills = [
   {
     group: "Frontend",
+    icon: "code",
     items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "shadcn/ui"],
   },
-  { group: "Backend", items: ["Node.js", "Express.js", "REST APIs", "Better Auth", "JWT"] },
-  { group: "Data", items: ["MongoDB", "MongoDB Atlas", "PostgreSQL", "Prisma"] },
-  { group: "Development and deployment", items: ["Git", "GitHub", "Vercel", "Render"] },
-];
+  { group: "Backend", icon: "server", items: ["Node.js", "Express.js", "REST APIs", "Better Auth", "JWT"] },
+  { group: "Data", icon: "database", items: ["MongoDB", "MongoDB Atlas", "PostgreSQL", "Prisma"] },
+  { group: "Development and deployment", icon: "rocket", items: ["Git", "GitHub", "Vercel", "Render"] },
+] as const;
 
 export const experience = [
   {

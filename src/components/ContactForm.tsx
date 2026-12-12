@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { isValidEmail } from "@/lib/validate";
+import { buttonStyles } from "./ui";
 
 type Status = "idle" | "sending" | "success" | "invalid-email" | "error";
 
@@ -13,7 +14,7 @@ const messages: Record<Exclude<Status, "idle">, string> = {
 };
 
 const field =
-  "mt-2 w-full rounded-lg border border-line bg-paper px-4 py-3 text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none";
+  "mt-2 w-full rounded-xl border border-line bg-surface-2/60 px-4 py-3.5 text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -48,10 +49,10 @@ export function ContactForm() {
   }
 
   const tone =
-    status === "success" ? "text-accent" : status === "error" || status === "invalid-email" ? "text-danger" : "text-muted";
+    status === "success" ? "text-success" : status === "error" || status === "invalid-email" ? "text-danger" : "text-muted";
 
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-2xl border border-line bg-surface p-6 sm:p-8" aria-label="Contact form">
+    <form onSubmit={onSubmit} noValidate className="rounded-2xl border border-line bg-paper/60 p-5 sm:p-7" aria-label="Contact form">
       <div className="space-y-5">
         <label className="block text-sm font-medium">
           Your name
@@ -95,7 +96,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent disabled:cursor-wait disabled:opacity-60"
+          className={`${buttonStyles.primary} w-full sm:w-auto disabled:cursor-wait disabled:opacity-60`}
         >
           {status === "sending" ? "Sending…" : "Send message"}
         </button>

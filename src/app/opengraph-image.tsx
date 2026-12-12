@@ -17,21 +17,21 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#f6f4ee",
-          color: "#1a1c19",
+          background: "#11141d",
+          color: "#eef0f7",
         }}
       >
         <div style={{ fontSize: 40, fontWeight: 700, display: "flex" }}>
           {site.initials}
-          <span style={{ color: "#2c6a4c" }}>.</span>
+          <span style={{ color: "#b4a0ff" }}>.</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: -2 }}>{site.name}</div>
-          <div style={{ fontSize: 40, color: "#5c6059", marginTop: 16 }}>
+          <div style={{ fontSize: 40, color: "#9ba2b8", marginTop: 16 }}>
             {`${site.role} · ${site.location}`}
           </div>
         </div>
-        <div style={{ fontSize: 28, color: "#2c6a4c" }}>Next.js · TypeScript · Node.js · MongoDB</div>
+        <div style={{ fontSize: 28, color: "#b4a0ff" }}>Next.js · TypeScript · Node.js · MongoDB</div>
       </div>
     ),
     size,

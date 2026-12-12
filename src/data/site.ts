@@ -7,7 +7,7 @@ export const site = {
   role: "Full-Stack Web Developer",
   location: "Bangladesh",
   intro:
-    "I build web apps that help students find tutors, shoppers compare prices and teachers bring biology lessons online. I work across the stack with React, Next.js, TypeScript and Node.js.",
+    "I build web apps that help students find tutors, shoppers compare prices, gym-goers log their training and developers plan their tech stack. I work across the stack with React, Next.js, TypeScript and Node.js.",
 
   // Empty strings are hidden on the site.
   links: {
@@ -23,7 +23,7 @@ export const site = {
   // Tech badges that orbit the portrait in the hero.
   heroBadges: ["Next.js", "TypeScript", "Node.js", "MongoDB"],
   stats: [
-    { value: "3", label: "Full-stack projects" },
+    { value: "4", label: "Projects shipped" },
     { value: "20+", label: "Tools and technologies" },
     { value: "9+ yrs", label: "Teaching experience" },
   ],
@@ -78,14 +78,28 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "WildLearning",
-    tagline: "Biology education",
-    status: "In development",
+    name: "FitLog",
+    tagline: "Workout library and tracker",
     paragraphs: [
-      "I’m building the biology learning platform I want to use with my students. I’ve started with account access and session management. My next goal is to connect short lessons with quizzes so students can see what to review.",
+      "Train with intent. Log every set. FitLog is a dark, no-nonsense gym companion: pick a lift from the workout library, lock it into today’s plan and watch the week’s work add up.",
     ],
-    stack: ["Next.js", "Express.js", "PostgreSQL", "Prisma", "Better Auth"],
-    links: [],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "DaisyUI"],
+    links: [
+      { label: "Live demo", href: "https://myfitlogapp-psi.vercel.app/" },
+      { label: "Source code", href: "https://github.com/mayeendu/B14-A6-FitLog" },
+    ],
+  },
+  {
+    name: "DevStack",
+    tagline: "Development stack builder",
+    paragraphs: [
+      "Every new project starts with the same question: which tools should I use? DevStack lets developers explore frontend, backend, database and tooling options, compare them and put together the stack that fits their next project.",
+    ],
+    stack: ["React", "Vite", "TypeScript", "Tailwind CSS", "DaisyUI"],
+    links: [
+      { label: "Live demo", href: "https://stunning-nasturtium-3c9b67.netlify.app/" },
+      { label: "Source code", href: "https://github.com/mayeendu/B14-A05-DevStack" },
+    ],
   },
 ];
 
@@ -100,18 +114,18 @@ export const skills = [
   {
     group: "Frontend",
     icon: "code",
-    items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "shadcn/ui"],
+    items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "shadcn/ui", "DaisyUI"],
   },
   { group: "Backend", icon: "server", items: ["Node.js", "Express.js", "REST APIs", "Better Auth", "JWT"] },
   { group: "Data", icon: "database", items: ["MongoDB", "MongoDB Atlas", "PostgreSQL", "Prisma"] },
-  { group: "Development and deployment", icon: "rocket", items: ["Git", "GitHub", "Vercel", "Render"] },
+  { group: "Development and deployment", icon: "rocket", items: ["Git", "GitHub", "Vercel", "Netlify", "Render"] },
 ] as const;
 
 export const experience = [
   {
     role: "Full-Stack Developer",
     org: "Independent projects",
-    text: "I design interfaces, build APIs, model data and deploy web applications. My projects include a tutor marketplace, a Bangla price tracker and a biology learning platform.",
+    text: "I design interfaces, build APIs, model data and deploy web applications. My projects include a tutor marketplace, a Bangla price tracker, a workout tracker and a development stack builder.",
   },
   {
     role: "Assistant Professor of Zoology",

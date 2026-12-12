@@ -22,6 +22,12 @@ npm run dev
 
 Open http://localhost:3000. Without env keys, contact form messages are printed in the terminal.
 
+Check the MongoDB connection and see the latest messages:
+
+```bash
+npm run db:check
+```
+
 ## Edit content
 
 All text and links are in [`src/data/site.ts`](src/data/site.ts). Put your résumé PDF, portrait and project screenshots in `public/`, then point to them from that file.

@@ -1,4 +1,4 @@
-import { getMongoClient } from "@/lib/mongodb";
+import { getMessagesCollection, getMongoClient } from "@/lib/mongodb";
 import { isValidEmail } from "@/lib/validate";
 
 // Best-effort rate limit: 5 messages per IP per 10 minutes (per server instance).
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
   if (mongo) {
     tasks.push(
       mongo.then((client) =>
-        client.db(process.env.MONGODB_DB ?? "portfolio").collection("messages").insertOne({ name, email, message, createdAt: new Date() }),
+        getMessagesCollection(client).insertOne({ name, email, message, createdAt: new Date(), read: false }),
       ),
     );
   }

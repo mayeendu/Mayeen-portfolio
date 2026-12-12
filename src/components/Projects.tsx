@@ -18,8 +18,8 @@ function Preview({ p, index }: { p: Project; index: number }) {
           <Image
             src={p.image}
             alt={`Screenshot of ${p.name}`}
-            width={1200}
-            height={750}
+            width={1440}
+            height={810}
             sizes="(min-width: 768px) 50vw, 100vw"
             className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]"
           />

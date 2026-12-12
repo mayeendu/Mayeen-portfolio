@@ -46,13 +46,14 @@ export type Project = {
   paragraphs: string[];
   stack: string[];
   links: ProjectLink[];
-  // Optional screenshot in /public, e.g. "/projects/tutorlagbe.png"
+  // Optional screenshot in /public (16:9, e.g. 1440x810)
   image?: string;
 };
 
 export const projects: Project[] = [
   {
     name: "TutorLagbe",
+    image: "/projects/tutorlagbe.webp",
     tagline: "Tutor marketplace",
     paragraphs: [
       "Finding a tutor starts with a search, but what happens after a student applies? I built separate dashboards so students can find and apply for tuition, tutors can review applications, and administrators can approve listings.",
@@ -67,6 +68,7 @@ export const projects: Project[] = [
   },
   {
     name: "BazarDor",
+    image: "/projects/bazardor.webp",
     tagline: "Market prices in Bangla",
     paragraphs: [
       "A single price tells shoppers very little about the market. I built BazarDor so people can browse essentials by category, see whether prices are rising or falling, and compare the lowest, highest and average prices across markets.",
@@ -79,6 +81,7 @@ export const projects: Project[] = [
   },
   {
     name: "FitLog",
+    image: "/projects/fitlog.webp",
     tagline: "Workout library and tracker",
     paragraphs: [
       "Train with intent. Log every set. FitLog is a dark, no-nonsense gym companion: pick a lift from the workout library, lock it into today’s plan and watch the week’s work add up.",
@@ -91,6 +94,7 @@ export const projects: Project[] = [
   },
   {
     name: "DevStack",
+    image: "/projects/devstack.webp",
     tagline: "Development stack builder",
     paragraphs: [
       "Every new project starts with the same question: which tools should I use? DevStack lets developers explore frontend, backend, database and tooling options, compare them and put together the stack that fits their next project.",

@@ -13,6 +13,6 @@ One-page portfolio. Next.js 16 (App Router, cacheComponents, React Compiler) + T
 ## Rules
 - Keep it accessible: semantic HTML, visible focus, alt text, `prefers-reduced-motion` respected.
 - Hero animation is decorative only (orbit rings, badges, glow, float). Never hide hero text behind an animation (hurts first paint).
-- Dark theme only; brand violet `bg-brand` for filled buttons, `text-accent` for highlights.
+- Light and dark themes: colors are CSS variables switched by `data-theme` on <html> (toggle in `ThemeToggle.tsx`, no-flash script in `layout.tsx`). Never hard-code a color that only works in one theme; use theme classes or `dark:`. Brand violet `bg-brand` for filled buttons, `text-accent` for highlights.
 - Run `npm run lint` and `npm run build` before committing. Commit after each finished change and push to GitHub.
 - Never commit `.env.local` or secrets.

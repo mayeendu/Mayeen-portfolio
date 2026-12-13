@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { navItems, site } from "@/data/site";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -53,7 +54,8 @@ export function Nav() {
           )}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <ThemeToggle />
           <a
             href="#contact"
             className="hidden h-10 items-center rounded-full bg-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover sm:inline-flex"

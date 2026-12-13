@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
-/* Dark theme. Brand violet matches the portrait background. */
+/* `dark:` utilities follow the toggle (data-theme on <html>), not the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Dark theme (default). Brand violet matches the portrait background. */
 :root {
   --paper: #11141d;
   --surface: #181c28;
@@ -14,7 +17,28 @@
   --accent-soft: rgb(124 58 237 / 0.14);
   --success: #6ee7a8;
   --danger: #ff8a7a;
+  --dot: rgb(255 255 255 / 0.06);
+  --glow: rgb(124 58 237 / 0.2);
   color-scheme: dark;
+}
+
+/* Light theme. All text colors pass WCAG AA on --paper and --surface. */
+:root[data-theme="light"] {
+  --paper: #f7f6fb;
+  --surface: #ffffff;
+  --surface-2: #f0eef7;
+  --ink: #161826;
+  --muted: #555a6e;
+  --line: #e2e0ec;
+  --accent: #6d28d9;
+  --brand: #7c3aed;
+  --brand-hover: #6d28d9;
+  --accent-soft: rgb(124 58 237 / 0.1);
+  --success: #15803d;
+  --danger: #b91c1c;
+  --dot: rgb(22 24 38 / 0.07);
+  --glow: rgb(124 58 237 / 0.14);
+  color-scheme: light;
 }
 
 @theme inline {
@@ -87,6 +111,18 @@ html {
 body {
   background: var(--paper);
   color: var(--ink);
+}
+
+/* Smooth color change while switching themes (class added briefly by the toggle). */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    fill 0.3s ease !important;
 }
 
 ::selection {

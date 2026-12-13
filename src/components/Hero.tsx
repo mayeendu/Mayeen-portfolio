@@ -18,9 +18,9 @@ export function Hero() {
     <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden">
       {/* Background: soft violet glows + faint dot grid */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-40 top-10 h-[36rem] w-[36rem] rounded-full bg-brand/20 blur-[120px]" />
+        <div className="absolute -right-40 top-10 h-[36rem] w-[36rem] rounded-full bg-[var(--glow)] blur-[120px]" />
         <div className="absolute -left-40 bottom-0 h-80 w-80 rounded-full bg-brand/10 blur-[100px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.06)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(var(--dot)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
       </div>
 
       <Container className="relative grid items-center gap-14 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-8 lg:pb-24 lg:pt-20">
